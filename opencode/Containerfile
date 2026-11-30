@@ -1,0 +1,7 @@
+FROM localhost/ai-sandbox-base:latest
+
+USER root
+
+RUN npm install -g @opencode/cli
+
+USER aiuser

@@ -1,6 +1,6 @@
 #!/bin/sh
 
-SCRIPT_DIR="$(dirname "$(readlink -f "$0")")"
+set -e
 
-mkdir -p ~/bin
-ln -sf "$SCRIPT_DIR/opencode.sh" ~/bin/opencode
+SCRIPT_DIR="$(dirname "$(readlink -f "$0")")"
+exec "${SCRIPT_DIR}/../common/install.sh" "$(basename "${SCRIPT_DIR}")" "$@"

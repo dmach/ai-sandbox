@@ -2,7 +2,6 @@ FROM localhost/ai-sandbox-base:latest
 
 USER root
 
-RUN pip3 install --break-system-packages django-bolt && \
-    npm install -g @google/gemini-cli --ignore-scripts
+RUN npm install -g @google/gemini-cli --ignore-scripts
 
 USER aiuser

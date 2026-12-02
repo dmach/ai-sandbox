@@ -1,7 +1,6 @@
 FROM opensuse/tumbleweed:latest
 
-
-RUN zypper addrepo --repo http://download.opensuse.org/repositories/OBS:/Server:/Unstable/openSUSE_Factory/OBS:Server:Unstable.repo && \
+RUN zypper addrepo --repo https://download.opensuse.org/repositories/OBS:/Server:/Unstable/openSUSE_Factory/OBS:Server:Unstable.repo && \
     zypper -n --gpg-auto-import-keys refresh && \
     zypper -n dup && \
     zypper -n install \
@@ -43,7 +42,10 @@ RUN zypper addrepo --repo http://download.opensuse.org/repositories/OBS:/Server:
         tree \
         vim \
         wget \
-        which
+        which && \
+    zypper clean -a
+
+RUN pip3 install --no-cache-dir --break-system-packages django-bolt
 
 RUN groupadd \
         --gid 1000 \

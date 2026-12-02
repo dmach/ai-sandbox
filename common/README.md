@@ -1,19 +1,40 @@
 ## Shared container base
 
-Run `./build.sh` in `gemini/` or `opencode/`; each script builds this shared
-`ai-sandbox-base` image first, then its tool-specific image.
-
-Run `./build.sh` here to build or update only the common base.
-
-To update both tool images while building the base only once, run from the
-repository root:
+Run `./build.sh` here to build the shared base image and all discovered tool images:
 
 ```sh
 ./common/build.sh
-./gemini/build.sh --reuse-base-image
-./opencode/build.sh --reuse-base-image
 ```
 
-Both tool build scripts also accept `-r` as a short alias.
+Or reuse an existing base image:
 
-The shared isolated network setup is in `network.sh`.
+```sh
+./common/build.sh -r
+```
+
+To build only the shared base image:
+
+```sh
+./common/build.sh base
+```
+
+To build an individual tool, run `./build.sh` in its directory (or `./common/build.sh <tool>`);
+each script builds the shared `ai-sandbox-base` image first (unless `-r` is given),
+then its tool image:
+
+```sh
+./gemini/build.sh
+./opencode/build.sh
+```
+
+To install all tools at once, run:
+
+```sh
+./common/install.sh
+```
+
+To install an individual tool, run `./install.sh` in its directory (or `./common/install.sh <tool>`).
+
+The shared container runner is in `run.sh`, build engine in `build.sh`,
+isolated network setup in `network.sh`, install helper in `install.sh`,
+and shared system instructions in `system.md`.

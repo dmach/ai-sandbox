@@ -1,20 +1,17 @@
 ## HOWTO
 
-- run `./install.sh` to
+- Run `./install.sh` to:
+  - symlink `gemini.sh` -> `~/bin/gemini`
+  - symlink `../common/system.md` -> `~/.gemini/system.md`
 
-  - symlink gemini.sh -> ~/bin/gemini
-  - symlink system.md -> ~/.gemini/
+- Run `./build.sh` to build the shared base and `gemini` container images (or `./build.sh -r`).
 
-- run `./build.sh` to build the shared base and `gemini` container images; use
-  `./build.sh --reuse-base-image` (or `./build.sh -r`) to reuse an existing
-  base image
+- Run `export GOOGLE_CLOUD_PROJECT=<your project>` (or `export GEMINI_API_KEY=<your key>`).
 
-- run `export GOOGLE_CLOUD_PROJECT=<your project>`
-
-- run `gemini` from any directory you want to work with
+- Run `gemini` from any directory you want to work with.
 
 
 ## HOW IT WORKS
 
-- see gemini.sh for details
-- shared container dependencies and network setup are in `../common/`
+- See `gemini.sh` for container details.
+- Shared container dependencies and network setup are in `../common/`.

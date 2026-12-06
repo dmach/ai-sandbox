@@ -15,7 +15,7 @@ run_sandbox \
     -e GEMINI_SANDBOX='0' \
     -e GEMINI_CLI_TRUST_WORKSPACE='1' \
     -e GEMINI_SYSTEM_MD="/home/aiuser/.gemini/system.md" \
-    -v "${HOME}/.gemini:/home/aiuser/.gemini:rw,z" \
-    -v "$(mount_instructions .gemini/system.md)" \
+    --mount "type=bind,src=${HOME}/.gemini,dst=/home/aiuser/.gemini,rw,z" \
+    --mount "$(mount_instructions .gemini/system.md)" \
     gemini \
     gemini --no-sandbox "$@"

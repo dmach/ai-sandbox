@@ -8,8 +8,8 @@ SCRIPT_DIR="$(dirname "$(readlink -f "$0")")"
 mkdir -p "${HOME}/.config/opencode" "${HOME}/.local/share/opencode"
 
 run_sandbox \
-    -v "${HOME}/.config/opencode:/home/aiuser/.config/opencode:rw,z" \
-    -v "$(mount_instructions .config/opencode/AGENTS.md)" \
-    -v "${HOME}/.local/share/opencode:/home/aiuser/.local/share/opencode:rw,z" \
+    --mount "type=bind,src=${HOME}/.config/opencode,dst=/home/aiuser/.config/opencode,rw,z" \
+    --mount "$(mount_instructions .config/opencode/AGENTS.md)" \
+    --mount "type=bind,src=${HOME}/.local/share/opencode,dst=/home/aiuser/.local/share/opencode,rw,z" \
     opencode \
     opencode "$@"

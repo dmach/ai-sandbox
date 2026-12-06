@@ -28,7 +28,7 @@ mount_instructions() {
         return 1
     fi
 
-    echo "${src}:/home/aiuser/${rel_path}:ro,z"
+    echo "type=bind,src=${src},dst=/home/aiuser/${rel_path},ro,z"
 }
 
 # Run containerized AI tool in a hardened sandbox.
@@ -82,7 +82,7 @@ run_sandbox() {
         --userns="keep-id:uid=${AI_USER_UID},gid=${AI_USER_GID}" \
         --tmpfs /tmp \
         --dns=8.8.8.8 \
-        -v "${HOST_WORKSPACE}:/workspace:rw,z" \
+        --mount "type=bind,src=${HOST_WORKSPACE},dst=/workspace,rw,z" \
         -w "/workspace" \
         "$@"
 }
